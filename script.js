@@ -1,4 +1,3 @@
-"use strict";
 
 const nbx = 7;
 const nby = 7;
