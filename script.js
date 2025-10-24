@@ -1,4 +1,3 @@
-
 const nbx = 7;
 const nby = 7;
 const nbz = 7;
@@ -110,7 +109,7 @@ class Cube {
 
   drawFaces() {
     const pscr = this.pscr;
-    ctx.strokeStyle = "#000";
+    ctx.strokeStyle = '#000';
     ctx.fillStyle = this.color;
     ctx.lineWidth = 1;
     drawFace([0, 1, 3, 2]);
@@ -121,7 +120,7 @@ class Cube {
     drawFace([0, 4, 5, 1]);
 
     function drawFace(indVertices) {
-      let [p0, p1, p2, p3] = indVertices.map((k) => pscr[k]);
+      let [p0, p1, p2, p3] = indVertices.map(k => pscr[k]);
       // check face visibility
       if (
         (p1[0] - p0[0]) * (p2[1] - p1[1]) - (p1[1] - p0[1]) * (p2[0] - p1[0]) <
@@ -164,7 +163,7 @@ function createTranslation(depl) {
       // single point
       return [p[0] + dx, p[1] + dy, p[2] + dz];
     // array of points
-    else return p.map((pt) => [pt[0] + dx, pt[1] + dy, pt[2] + dz]);
+    else return p.map(pt => [pt[0] + dx, pt[1] + dy, pt[2] + dz]);
   } //
   return {
     dx: dx,
@@ -202,7 +201,7 @@ function createRotation(thx, thy) {
       ];
     } else {
       // array of points
-      return p.map((pt) => {
+      return p.map(pt => {
         let [x, y, z] = pt;
         return [
           cy * x + sy * z,
@@ -274,9 +273,7 @@ function createPerspective3(pcam, pLookAt, a, th, resx, resy) {
       return pointToScreen(rotatePoint(transl.apply(spaceCoords)));
     // array of points
     else
-      return spaceCoords.map((pt) =>
-        pointToScreen(rotatePoint(transl.apply(pt)))
-      );
+      return spaceCoords.map(pt => pointToScreen(rotatePoint(transl.apply(pt))));
   }
 
   return {
@@ -301,12 +298,12 @@ function startOver() {
   maxx = window.innerWidth;
   maxy = window.innerHeight;
 
-  canv.style.left = (window.innerWidth - maxx) / 2 + "px";
-  canv.style.top = (window.innerHeight - maxy) / 2 + "px";
+  canv.style.left = (window.innerWidth - maxx) / 2 + 'px';
+  canv.style.top = (window.innerHeight - maxy) / 2 + 'px';
 
   ctx.canvas.width = maxx;
   ctx.canvas.height = maxy;
-  ctx.lineCap = "round"; // placed here because reset when canvas resized
+  ctx.lineCap = 'round'; // placed here because reset when canvas resized
 
   if (maxx < 100) return false;
   xc = maxx / 2;
@@ -371,9 +368,9 @@ let animate;
           maxx,
           maxy
         );
-        arCubes.forEach((cube) => cube.projScreen());
+        arCubes.forEach(cube => cube.projScreen());
         arCubes.sort((a, b) => a.pscr[0][2] - b.pscr[0][2]); // sort by depth
-        arCubes.forEach((cube) => cube.drawFaces());
+        arCubes.forEach(cube => cube.drawFaces());
     } // switch
   }; // animate
 } // scope for animate
@@ -382,10 +379,10 @@ let animate;
 // beginning of execution
 
 {
-  canv = document.createElement("canvas");
-  canv.style.position = "absolute";
+  canv = document.createElement('canvas');
+  canv.style.position = 'absolute';
   document.body.appendChild(canv);
-  ctx = canv.getContext("2d");
+  ctx = canv.getContext('2d');
 } // canvas creation
 
 window.requestAnimationFrame(animate);
